@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+@theme {
+	--color-ink: #1b2430;
+	--color-paper: #f5f7fa;
+	--color-line: #dde2ea;
+	--color-steel: #66708a;
+	--color-sun: #ffc93c;
+	--color-vuln: #d7263d;
+	--color-naive: #e08a00;
+	--color-fixed: #1f9d55;
+	--font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+body {
+	@apply bg-paper text-ink antialiased;
+}
+
+.card {
+	@apply rounded-xl border border-line bg-white p-5;
+}
+
+.btn {
+	@apply inline-flex items-center justify-center rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white transition hover:bg-ink/85 disabled:opacity-50;
+}
+
+.input {
+	@apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm outline-none focus:border-ink focus:ring-2 focus:ring-sun/60;
+}
+
+.label {
+	@apply mb-1 block text-xs font-semibold tracking-wide text-steel uppercase;
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-ink);
+	outline-offset: 2px;
+}

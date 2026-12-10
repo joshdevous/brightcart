@@ -1,0 +1,17 @@
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "brightcart-backoffice",
+	"account_id": "83ac1a1ab14f239d577da34d715c6b93",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-10",
+	// No routes and no workers.dev URL: reachable only through the storefront's service binding.
+	"workers_dev": false,
+	"preview_urls": false,
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "brightcart-db",
+			"database_id": "a2c69cd7-a9ea-4155-a122-3ce6527e60e5"
+		}
+	]
+}

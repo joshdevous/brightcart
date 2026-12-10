@@ -1,0 +1,28 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "brightcart",
+	"account_id": "83ac1a1ab14f239d577da34d715c6b93",
+	"compatibility_date": "2026-12-10",
+	"compatibility_flags": ["nodejs_als"],
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare"
+	},
+	// Deliberately vulnerable app: it must never be reachable on an unprotected hostname.
+	"workers_dev": false,
+	"preview_urls": false,
+	"observability": { "enabled": true },
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "brightcart-db",
+			"database_id": "a2c69cd7-a9ea-4155-a122-3ce6527e60e5",
+			"migrations_dir": "migrations"
+		}
+	],
+	// Workers AI has no local emulation, so dev always calls the real service.
+	"ai": { "binding": "AI", "remote": true },
+	// The "internal network": a Worker with no public route, reachable only through this binding.
+	"services": [{ "binding": "BACKOFFICE", "service": "brightcart-backoffice" }]
+}

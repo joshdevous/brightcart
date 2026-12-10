@@ -1,0 +1,90 @@
+{
+  "base": "http://127.0.0.1:5173",
+  "at": "2026-12-10T15:02:49.832Z",
+  "results": {
+    "vulnerable": {
+      "parallel": 30,
+      "trials": [
+        {
+          "accepted": 30,
+          "balance_pence": 30000
+        },
+        {
+          "accepted": 30,
+          "balance_pence": 30000
+        },
+        {
+          "accepted": 30,
+          "balance_pence": 30000
+        },
+        {
+          "accepted": 30,
+          "balance_pence": 30000
+        },
+        {
+          "accepted": 30,
+          "balance_pence": 30000
+        }
+      ],
+      "exploited_trials": 5,
+      "worst_balance_pence": 30000,
+      "mean_accepted": 30
+    },
+    "naive": {
+      "parallel": 30,
+      "trials": [
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        },
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        },
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        },
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        },
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        }
+      ],
+      "exploited_trials": 0,
+      "worst_balance_pence": 1000,
+      "mean_accepted": 1
+    },
+    "fixed": {
+      "parallel": 30,
+      "trials": [
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        },
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        },
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        },
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        },
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        }
+      ],
+      "exploited_trials": 0,
+      "worst_balance_pence": 1000,
+      "mean_accepted": 1
+    }
+  }
+}
