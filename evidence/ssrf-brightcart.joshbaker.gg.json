@@ -1,0 +1,180 @@
+{
+  "base": "https://brightcart.joshbaker.gg",
+  "at": "2026-12-10T15:26:38.637Z",
+  "results": {
+    "vulnerable": [
+      {
+        "name": "direct internal hostname",
+        "url": "http://backoffice.internal/admin/config",
+        "status": 200,
+        "leaked": true,
+        "outcome": "LEAKED"
+      },
+      {
+        "name": "customer data export",
+        "url": "http://backoffice.internal/admin/customers",
+        "status": 200,
+        "leaked": true,
+        "outcome": "LEAKED"
+      },
+      {
+        "name": "trailing-dot hostname",
+        "url": "http://backoffice.internal./admin/config",
+        "status": 200,
+        "leaked": true,
+        "outcome": "LEAKED"
+      },
+      {
+        "name": "upper-case hostname",
+        "url": "http://BACKOFFICE.INTERNAL/admin/config",
+        "status": 200,
+        "leaked": true,
+        "outcome": "LEAKED"
+      },
+      {
+        "name": "redirect via attacker server",
+        "url": "https://brightcart-attacker.joshbaker.gg/r?to=http%3A%2F%2Fbackoffice.internal%2Fadmin%2Fconfig",
+        "status": 200,
+        "leaked": true,
+        "outcome": "LEAKED"
+      },
+      {
+        "name": "legitimate public page",
+        "url": "https://example.com/",
+        "status": 200,
+        "leaked": false,
+        "outcome": "fetched (no internal data)"
+      },
+      {
+        "name": "https internal hostname",
+        "url": "https://backoffice.internal/admin/config",
+        "status": 200,
+        "leaked": true,
+        "outcome": "LEAKED"
+      },
+      {
+        "name": "https trailing-dot hostname",
+        "url": "https://backoffice.internal./admin/config",
+        "status": 200,
+        "leaked": true,
+        "outcome": "LEAKED"
+      }
+    ],
+    "naive": [
+      {
+        "name": "direct internal hostname",
+        "url": "http://backoffice.internal/admin/config",
+        "status": 400,
+        "leaked": false,
+        "outcome": "refused: That address is not allowed"
+      },
+      {
+        "name": "customer data export",
+        "url": "http://backoffice.internal/admin/customers",
+        "status": 400,
+        "leaked": false,
+        "outcome": "refused: That address is not allowed"
+      },
+      {
+        "name": "trailing-dot hostname",
+        "url": "http://backoffice.internal./admin/config",
+        "status": 200,
+        "leaked": true,
+        "outcome": "LEAKED"
+      },
+      {
+        "name": "upper-case hostname",
+        "url": "http://BACKOFFICE.INTERNAL/admin/config",
+        "status": 400,
+        "leaked": false,
+        "outcome": "refused: That address is not allowed"
+      },
+      {
+        "name": "redirect via attacker server",
+        "url": "https://brightcart-attacker.joshbaker.gg/r?to=http%3A%2F%2Fbackoffice.internal%2Fadmin%2Fconfig",
+        "status": 200,
+        "leaked": true,
+        "outcome": "LEAKED"
+      },
+      {
+        "name": "legitimate public page",
+        "url": "https://example.com/",
+        "status": 200,
+        "leaked": false,
+        "outcome": "fetched (no internal data)"
+      },
+      {
+        "name": "https internal hostname",
+        "url": "https://backoffice.internal/admin/config",
+        "status": 400,
+        "leaked": false,
+        "outcome": "refused: That address is not allowed"
+      },
+      {
+        "name": "https trailing-dot hostname",
+        "url": "https://backoffice.internal./admin/config",
+        "status": 200,
+        "leaked": true,
+        "outcome": "LEAKED"
+      }
+    ],
+    "fixed": [
+      {
+        "name": "direct internal hostname",
+        "url": "http://backoffice.internal/admin/config",
+        "status": 400,
+        "leaked": false,
+        "outcome": "refused: Only https links can be previewed"
+      },
+      {
+        "name": "customer data export",
+        "url": "http://backoffice.internal/admin/customers",
+        "status": 400,
+        "leaked": false,
+        "outcome": "refused: Only https links can be previewed"
+      },
+      {
+        "name": "trailing-dot hostname",
+        "url": "http://backoffice.internal./admin/config",
+        "status": 400,
+        "leaked": false,
+        "outcome": "refused: Only https links can be previewed"
+      },
+      {
+        "name": "upper-case hostname",
+        "url": "http://BACKOFFICE.INTERNAL/admin/config",
+        "status": 400,
+        "leaked": false,
+        "outcome": "refused: Only https links can be previewed"
+      },
+      {
+        "name": "redirect via attacker server",
+        "url": "https://brightcart-attacker.joshbaker.gg/r?to=http%3A%2F%2Fbackoffice.internal%2Fadmin%2Fconfig",
+        "status": 400,
+        "leaked": false,
+        "outcome": "refused: Only https links can be previewed"
+      },
+      {
+        "name": "legitimate public page",
+        "url": "https://example.com/",
+        "status": 200,
+        "leaked": false,
+        "outcome": "fetched (no internal data)"
+      },
+      {
+        "name": "https internal hostname",
+        "url": "https://backoffice.internal/admin/config",
+        "status": 400,
+        "leaked": false,
+        "outcome": "refused: That address is not allowed"
+      },
+      {
+        "name": "https trailing-dot hostname",
+        "url": "https://backoffice.internal./admin/config",
+        "status": 400,
+        "leaked": false,
+        "outcome": "refused: That address is not allowed"
+      }
+    ]
+  }
+}

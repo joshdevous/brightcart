@@ -4,6 +4,10 @@
 	"account_id": "83ac1a1ab14f239d577da34d715c6b93",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-12-10",
+	// Public on purpose: the victim's browser has to reach it.
+	"workers_dev": false,
+	"preview_urls": false,
+	"routes": [{ "pattern": "brightcart-attacker.joshbaker.gg", "custom_domain": true }],
 	"d1_databases": [
 		{
 			"binding": "DB",

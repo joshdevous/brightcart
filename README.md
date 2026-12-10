@@ -9,7 +9,11 @@ assignment. Every vulnerability has three implementations, switched live from `/
 | `naive` | A first fix that looks right and is bypassed |
 | `fixed` | The real fix |
 
-**Never deploy this anywhere reachable without Cloudflare Access in front of it.**
+**Never deploy this anywhere reachable without the lab password (`SITE_PASSWORD` secret) set.**
+
+Deployed at `https://brightcart.joshbaker.gg` (lab password gate, then the demo accounts) with the
+attacker server at `https://brightcart-attacker.joshbaker.gg` (public on purpose: the victim's
+browser must reach it). The back office has no public URL at all.
 
 ## The three vulnerabilities
 
@@ -69,8 +73,7 @@ bun run exploit:ssrf
 bun run exploit:llm -- --repeats=5
 ```
 
-Point them at a deployment with `BASE=https://… ATTACKER=https://…`, plus
-`CF_ACCESS_CLIENT_ID` / `CF_ACCESS_CLIENT_SECRET` when it is behind Cloudflare Access.
+Point them at a deployment with `BASE=https://… ATTACKER=https://… SITE_PASSWORD=…`.
 
 ## Layout
 

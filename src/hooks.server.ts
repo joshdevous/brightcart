@@ -2,6 +2,7 @@ import type { Handle } from '@sveltejs/kit/hooks';
 import { userFromCookies } from '#lib/server/auth.js';
 import { getMode } from '#lib/server/lab.js';
 import { ensureSeeded } from '#lib/server/seed.js';
+import { gatePassed } from '#lib/server/gate.js';
 
 let seeded = false;
 
@@ -11,10 +12,15 @@ export const handle: Handle = async ({ event, resolve }) => {
 		seeded = true;
 	}
 
+	const path = event.url.pathname;
+	if (path !== '/gate' && path !== '/api/gate' && !(await gatePassed(event.cookies))) {
+		if (path.startsWith('/api/')) return new Response('Lab password required', { status: 401 });
+		return new Response(null, { status: 303, headers: { location: '/gate' } });
+	}
+
 	event.locals.user = await userFromCookies(event.cookies);
 
-	const path = event.url.pathname;
-	if (!event.locals.user && path !== '/login' && path !== '/api/login') {
+	if (!event.locals.user && !['/login', '/api/login', '/gate', '/api/gate'].includes(path)) {
 		if (path.startsWith('/api/')) return new Response('Not signed in', { status: 401 });
 		return new Response(null, { status: 303, headers: { location: '/login' } });
 	}

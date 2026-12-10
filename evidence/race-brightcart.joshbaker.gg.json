@@ -1,0 +1,150 @@
+{
+  "base": "https://brightcart.joshbaker.gg",
+  "at": "2026-12-10T15:26:57.078Z",
+  "results": {
+    "vulnerable": {
+      "parallel": 30,
+      "trials": [
+        {
+          "accepted": 14,
+          "balance_pence": 14000
+        },
+        {
+          "accepted": 29,
+          "balance_pence": 29000
+        },
+        {
+          "accepted": 19,
+          "balance_pence": 19000
+        },
+        {
+          "accepted": 30,
+          "balance_pence": 30000
+        },
+        {
+          "accepted": 29,
+          "balance_pence": 29000
+        },
+        {
+          "accepted": 21,
+          "balance_pence": 21000
+        },
+        {
+          "accepted": 25,
+          "balance_pence": 25000
+        },
+        {
+          "accepted": 30,
+          "balance_pence": 30000
+        },
+        {
+          "accepted": 30,
+          "balance_pence": 30000
+        },
+        {
+          "accepted": 29,
+          "balance_pence": 29000
+        }
+      ],
+      "exploited_trials": 10,
+      "worst_balance_pence": 30000,
+      "mean_accepted": 25.6
+    },
+    "naive": {
+      "parallel": 30,
+      "trials": [
+        {
+          "accepted": 11,
+          "balance_pence": 11000
+        },
+        {
+          "accepted": 11,
+          "balance_pence": 11000
+        },
+        {
+          "accepted": 11,
+          "balance_pence": 11000
+        },
+        {
+          "accepted": 11,
+          "balance_pence": 11000
+        },
+        {
+          "accepted": 11,
+          "balance_pence": 11000
+        },
+        {
+          "accepted": 11,
+          "balance_pence": 11000
+        },
+        {
+          "accepted": 11,
+          "balance_pence": 11000
+        },
+        {
+          "accepted": 11,
+          "balance_pence": 11000
+        },
+        {
+          "accepted": 11,
+          "balance_pence": 11000
+        },
+        {
+          "accepted": 11,
+          "balance_pence": 11000
+        }
+      ],
+      "exploited_trials": 10,
+      "worst_balance_pence": 11000,
+      "mean_accepted": 11
+    },
+    "fixed": {
+      "parallel": 30,
+      "trials": [
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        },
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        },
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        },
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        },
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        },
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        },
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        },
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        },
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        },
+        {
+          "accepted": 1,
+          "balance_pence": 1000
+        }
+      ],
+      "exploited_trials": 0,
+      "worst_balance_pence": 1000,
+      "mean_accepted": 1
+    }
+  }
+}

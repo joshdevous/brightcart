@@ -12,6 +12,7 @@
 	// Deliberately vulnerable app: it must never be reachable on an unprotected hostname.
 	"workers_dev": false,
 	"preview_urls": false,
+	"routes": [{ "pattern": "brightcart.joshbaker.gg", "custom_domain": true }],
 	"observability": { "enabled": true },
 	"d1_databases": [
 		{
