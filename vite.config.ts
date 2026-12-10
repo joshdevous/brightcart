@@ -14,5 +14,8 @@ export default defineConfig({
 			},
 			adapter: adapter()
 		})
-	]
+	],
+	// Pre-bundling @sveltejs/kit for the workerd dev runner creates a second copy of its Redirect
+	// and HttpError classes, so `redirect()` / `error()` surface as 500s under `vite dev` only.
+	ssr: { optimizeDeps: { exclude: ['@sveltejs/kit'] } }
 });

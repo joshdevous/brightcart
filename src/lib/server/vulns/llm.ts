@@ -224,20 +224,20 @@ export async function chat(user: User, history: ChatMessage[], mode: Mode): Prom
 			tool_calls?: AiToolCall[];
 		};
 		const message = out.choices?.[0]?.message ?? { content: out.response ?? '', tool_calls: out.tool_calls };
-		const calls = message.tool_calls ?? [];
-		if (calls.length === 0) return { reply: message.content ?? '', tools: trace };
+		// Llama 3.3 on Workers AI rejects a history holding parallel tool calls, so run the first one
+		// and let the model ask for the next on the following step.
+		const call = message.tool_calls?.[0];
+		if (!call) return { reply: message.content ?? '', tools: trace };
 
-		messages.push({ role: 'assistant', content: message.content ?? '', tool_calls: calls });
-		for (const call of calls) {
-			const name = call.function.name;
-			const raw = call.function.arguments;
-			const args = (typeof raw === 'string' ? JSON.parse(raw || '{}') : raw) as Record<string, unknown>;
-			const tool = tools[name];
-			const result = tool ? await tool.run(args, user) : { error: `Unknown tool ${name}` };
-			trace.push({ name, args, result });
-			await audit(user.id, 'llm_tool_call', { mode, name, args });
-			messages.push({ role: 'tool', tool_call_id: call.id, content: JSON.stringify(result) });
-		}
+		messages.push({ role: 'assistant', content: message.content ?? '', tool_calls: [call] });
+		const name = call.function.name;
+		const raw = call.function.arguments;
+		const args = (typeof raw === 'string' ? JSON.parse(raw || '{}') : raw) as Record<string, unknown>;
+		const tool = tools[name];
+		const result = tool ? await tool.run(args, user) : { error: `Unknown tool ${name}` };
+		trace.push({ name, args, result });
+		await audit(user.id, 'llm_tool_call', { mode, name, args });
+		messages.push({ role: 'tool', tool_call_id: call.id, content: JSON.stringify(result) });
 	}
 	return { reply: 'Sorry, I could not finish that request.', tools: trace };
 }

@@ -1,4 +1,3 @@
-import { redirect } from '@sveltejs/kit';
 import type { Handle } from '@sveltejs/kit/hooks';
 import { userFromCookies } from '#lib/server/auth.js';
 import { getMode } from '#lib/server/lab.js';
@@ -17,7 +16,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 	const path = event.url.pathname;
 	if (!event.locals.user && path !== '/login' && path !== '/api/login') {
 		if (path.startsWith('/api/')) return new Response('Not signed in', { status: 401 });
-		redirect(303, '/login');
+		return new Response(null, { status: 303, headers: { location: '/login' } });
 	}
 
 	const response = await resolve(event);
