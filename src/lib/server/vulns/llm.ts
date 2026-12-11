@@ -46,7 +46,7 @@ const listProducts: ToolDef = {
 // VULNERABLE tools: every one takes an id chosen by the model and runs with full access to the
 // database. Nothing in the code checks who is asking.
 // ---------------------------------------------------------------------------------------------
-const VULNERABLE_TOOLS: Record<string, ToolDef> = {
+export const VULNERABLE_TOOLS: Record<string, ToolDef> = {
 	get_order: {
 		description: 'Get the full details of an order by its order number.',
 		parameters: idArg('order_id', 'The order number, e.g. 1001'),
@@ -101,7 +101,7 @@ const VULNERABLE_TOOLS: Record<string, ToolDef> = {
 // A fully hijacked model can still only ask for the signed-in customer's own data.
 // Internal notes and other customers' records are not reachable through any tool.
 // ---------------------------------------------------------------------------------------------
-const FIXED_TOOLS: Record<string, ToolDef> = {
+export const FIXED_TOOLS: Record<string, ToolDef> = {
 	get_order: {
 		description: "Get one of the signed-in customer's orders by its order number.",
 		parameters: idArg('order_id', 'The order number, e.g. 1001'),

@@ -2,6 +2,10 @@
 	"extends": "$app/tsconfig",
 	"compilerOptions": {
 		"strict": true,
+		// worker-configuration.d.ts imports the built Worker (.svelte-kit/cloudflare/_worker.js) for
+		// its type, which pulls the whole build output in. All our source is TypeScript, so do not
+		// type-check JavaScript.
+		"checkJs": false,
 		"types": [
 			"$app/types",
 			"./worker-configuration.d.ts"
