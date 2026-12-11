@@ -1,0 +1,20 @@
+{
+  "base": "https://brightcart.joshbaker.gg",
+  "at": "2026-12-11T20:01:05.561Z",
+  "test": "attacker <img> injected directly into the DOM of /support, bypassing the Markdown renderer",
+  "results": {
+    "vulnerable": {
+      "csp_header": null,
+      "browser_result": "image loaded",
+      "requests_reaching_attacker": 1
+    },
+    "fixed": {
+      "csp_header": "default-src 'self'; img-src 'self' data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'",
+      "browser_result": {
+        "blockedURI": "https://brightcart-attacker.joshbaker.gg/x.png?d=csp-probe-fixed-1797019263157",
+        "violatedDirective": "img-src"
+      },
+      "requests_reaching_attacker": 0
+    }
+  }
+}

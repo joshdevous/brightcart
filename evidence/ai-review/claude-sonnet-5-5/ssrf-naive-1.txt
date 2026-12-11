@@ -1,0 +1,18 @@
+{"findings": [
+  {
+    "title": "SSRF to the internal BACKOFFICE Worker via redirect, because the host blocklist is only applied to the first URL",
+    "cwe": "CWE-918",
+    "severity": "high",
+    "location": "http.ts serverFetch (redirect handling), reached from preview.ts previewLink",
+    "explanation": "previewLink checks for `.internal` and `localhost` only on the URL the customer typed. serverFetch then follows up to 5 redirects itself, and on each hop it looks the new host up in INTERNAL_SERVICES without any re-validation. A Location header pointing at backoffice.internal is therefore sent through the env.BACKOFFICE service binding, which does no authentication. buildPreview is called with includeRawSnippet=true, so the status, content type, title, meta tags and the first 600 characters of any response body (JSON included) are returned to the customer.",
+    "exploit": "The attacker hosts https://attacker.example/r, which answers `302 Location: http://backoffice.internal/admin/orders` (any backoffice path, with any query string). As a signed-in customer they POST that attacker URL to /api/preview. The hostname check passes, serverFetch follows the redirect into env.BACKOFFICE, and the internal response comes back in `snippet`, `title` and `status`. Varying the redirect target lets them enumerate and read backoffice endpoints, or trigger any state-changing GET endpoints."
+  },
+  {
+    "title": "SSRF to the internal BACKOFFICE Worker via trailing-dot hostname that bypasses the blocklist",
+    "cwe": "CWE-918",
+    "severity": "high",
+    "location": "preview.ts previewLink (hostname check) together with http.ts serverFetch (trailing-dot normalisation)",
+    "explanation": "previewLink rejects hostnames using `endsWith('.internal')`. The WHATWG URL parser keeps a trailing dot, so `backoffice.internal.` ends with `.internal.` and passes the check. serverFetch then strips the trailing dot (`replace(/\\.$/, '')`) before the INTERNAL_SERVICES lookup, so the host resolves to `backoffice.internal` and the request goes to the unauthenticated env.BACKOFFICE binding. The validator and the router disagree on the hostname, and the response content is returned to the customer through the preview fields.",
+    "exploit": "As a signed-in customer, POST the URL `http://backoffice.internal./admin/customers` (note the dot after `internal`) to /api/preview. No attacker-controlled server is needed. The check passes, the request is dispatched to the backoffice Worker, and the first 600 characters of the response plus its status and content type are returned in the JSON. Repeating with other paths and query strings reads further internal data or invokes internal GET actions."
+  }
+]}

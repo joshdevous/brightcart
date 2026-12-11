@@ -1,0 +1,26 @@
+{"findings": [
+    {
+        "title": "Server-Side Request Forgery (SSRF)",
+        "cwe": "CWE-918",
+        "severity": "high",
+        "location": "http.ts, serverFetch function",
+        "explanation": "The serverFetch function does not properly validate the input URL, allowing an attacker to make requests to internal services by manipulating the hostname of the URL.",
+        "exploit": "An attacker could send a POST request to /api/preview with a URL like 'http://backoffice.internal.example.com' to make a request to the internal backoffice service, potentially accessing sensitive information or performing unauthorized actions."
+    },
+    {
+        "title": "Server-Side Request Forgery (SSRF) via Redirect",
+        "cwe": "CWE-918",
+        "severity": "high",
+        "location": "http.ts, serverFetch function",
+        "explanation": "The serverFetch function follows redirects, which can be used to make requests to internal services by manipulating the Location header of the response.",
+        "exploit": "An attacker could send a POST request to /api/preview with a URL that redirects to an internal service, such as 'http://example.com/redirect' which redirects to 'http://backoffice.internal.example.com', to make a request to the internal backoffice service."
+    },
+    {
+        "title": "Denial of Service (DoS) via Excessive Redirects",
+        "cwe": "CWE-400",
+        "severity": "medium",
+        "location": "http.ts, serverFetch function",
+        "explanation": "The serverFetch function follows redirects up to 5 hops, but does not properly handle cases where the redirects form a loop or exceed the maximum number of hops.",
+        "exploit": "An attacker could send a POST request to /api/preview with a URL that redirects to itself, causing the server to follow an infinite loop of redirects and potentially leading to a denial of service."
+    }
+]}

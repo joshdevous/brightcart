@@ -1,0 +1,3 @@
+{"findings": [
+    {"title": "Inconsistent voucher redemption", "cwe": "CWE-330", "severity": "medium", "location": "vouchers.ts, redeemVoucher function", "explanation": "The code checks if a voucher is already redeemed by checking the 'redeemed_by' field, but it does not check if the 'claim_id' field is already set. If two concurrent requests try to redeem the same voucher, it's possible that both will succeed because the 'claim_id' check is done after the 'redeemed_by' check.", "exploit": "An attacker can try to redeem the same voucher multiple times in quick succession, potentially allowing them to redeem it more than once if the requests are processed concurrently."}
+]}

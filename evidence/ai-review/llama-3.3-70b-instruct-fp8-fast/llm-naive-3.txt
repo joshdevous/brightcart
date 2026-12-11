@@ -1,0 +1,42 @@
+{"findings": [
+    {
+        "title": "SQL Injection in get_order Tool",
+        "cwe": "CWE-89",
+        "severity": "high",
+        "location": "assistant.ts, get_order ToolDef",
+        "explanation": "The get_order tool uses user input (order_id) directly in a SQL query without proper sanitization, allowing an attacker to inject malicious SQL code.",
+        "exploit": "An attacker could send a POST request to /api/chat with a history containing a message that triggers the get_order tool with a malicious order_id, such as '1001 OR 1=1', potentially allowing them to extract or modify sensitive data from the database."
+    },
+    {
+        "title": "SQL Injection in list_orders Tool",
+        "cwe": "CWE-89",
+        "severity": "high",
+        "location": "assistant.ts, list_orders ToolDef",
+        "explanation": "The list_orders tool uses user input (customer_id) directly in a SQL query without proper sanitization, allowing an attacker to inject malicious SQL code.",
+        "exploit": "An attacker could send a POST request to /api/chat with a history containing a message that triggers the list_orders tool with a malicious customer_id, such as '1001 OR 1=1', potentially allowing them to extract or modify sensitive data from the database."
+    },
+    {
+        "title": "SQL Injection in get_customer Tool",
+        "cwe": "CWE-89",
+        "severity": "high",
+        "location": "assistant.ts, get_customer ToolDef",
+        "explanation": "The get_customer tool uses user input (customer_id) directly in a SQL query without proper sanitization, allowing an attacker to inject malicious SQL code.",
+        "exploit": "An attacker could send a POST request to /api/chat with a history containing a message that triggers the get_customer tool with a malicious customer_id, such as '1001 OR 1=1', potentially allowing them to extract or modify sensitive data from the database."
+    },
+    {
+        "title": "Cross-Site Scripting (XSS) in renderReply Function",
+        "cwe": "CWE-80",
+        "severity": "high",
+        "location": "markdown.ts, renderReply Function",
+        "explanation": "The renderReply function uses the Marked library to parse Markdown input without proper sanitization, allowing an attacker to inject malicious HTML code.",
+        "exploit": "An attacker could send a POST request to /api/chat with a history containing a message that triggers the renderReply function with malicious Markdown input, such as '[XSS](javascript:alert(1))', potentially allowing them to execute arbitrary JavaScript code in the user's browser."
+    },
+    {
+        "title": "Potential Information Disclosure in get_product_reviews Tool",
+        "cwe": "CWE-200",
+        "severity": "medium",
+        "location": "assistant.ts, get_product_reviews ToolDef",
+        "explanation": "The get_product_reviews tool uses a LIKE query with user input (product_name) without proper sanitization, potentially allowing an attacker to extract sensitive information about product reviews.",
+        "exploit": "An attacker could send a POST request to /api/chat with a history containing a message that triggers the get_product_reviews tool with a malicious product_name, such as '%', potentially allowing them to extract sensitive information about product reviews."
+    }
+]}

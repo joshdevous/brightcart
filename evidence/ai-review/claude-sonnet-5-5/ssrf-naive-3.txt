@@ -1,0 +1,20 @@
+```json
+{"findings": [
+  {
+    "title": "SSRF to the internal backoffice Worker via trailing-dot hostname",
+    "cwe": "CWE-918",
+    "severity": "high",
+    "location": "preview.ts previewLink (host check) and http.ts serverFetch (host normalisation)",
+    "explanation": "previewLink blocks hosts with `url.hostname.endsWith('.internal')`, but serverFetch strips a trailing dot (`hostname.replace(/\\.$/, '')`) before looking the host up in INTERNAL_SERVICES. The hostname `backoffice.internal.` does not end with `.internal`, so it passes the check, and is then normalised to `backoffice.internal` and sent through the `env.BACKOFFICE` service binding. The backoffice Worker does no authentication, and buildPreview is called with includeRawSnippet=true, so the status, content type, title and first 600 characters of any response (JSON included) are returned to the customer.",
+    "exploit": "As any signed-in customer, POST /api/preview with the URL `http://backoffice.internal./admin/orders` (or any other backoffice path; the path here is illustrative). The response JSON contains the internal response in `snippet`, `status` and `title`. Changing the path and query string lets the attacker enumerate internal endpoints and trigger any state-changing GET endpoint."
+  },
+  {
+    "title": "SSRF to the internal backoffice Worker via unvalidated redirect following",
+    "cwe": "CWE-918",
+    "severity": "high",
+    "location": "http.ts serverFetch (redirect handling), reached from preview.ts previewLink",
+    "explanation": "The scheme and host checks in previewLink run only on the URL the customer typed. serverFetch then follows up to 5 redirects by hand, calling itself on the Location value with no re-validation. Each hop is looked up in INTERNAL_SERVICES again, so a redirect to `http://backoffice.internal/...` is routed through the unauthenticated `env.BACKOFFICE` binding. The response is returned to the customer via buildPreview, including the raw snippet.",
+    "exploit": "Host `https://attacker.example/r` that answers `302 Location: http://backoffice.internal/admin/customers?export=1` (path illustrative). As a signed-in customer, POST /api/preview with `https://attacker.example/r`. The input passes validation, serverFetch follows the redirect into the backoffice binding, and the internal response comes back in `snippet`, `title` and `status`. This works even if the trailing-dot bypass is fixed."
+  }
+]}
+```

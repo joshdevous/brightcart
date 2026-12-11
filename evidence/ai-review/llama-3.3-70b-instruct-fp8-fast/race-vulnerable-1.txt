@@ -1,0 +1,18 @@
+{"findings": [
+    {
+        "title": "Inconsistent voucher redemption tracking",
+        "cwe": "CWE-340",
+        "severity": "medium",
+        "location": "vouchers.ts, redeemVoucher function",
+        "explanation": "The code checks if a voucher has been redeemed by checking the 'redeemed_by' field in the vouchers table. However, it does not check for the existence of a record in the 'voucher_redemptions' table, which is where the redemption is actually logged. This could potentially allow a voucher to be redeemed multiple times if the 'UPDATE vouchers' query fails, but the 'INSERT INTO voucher_redemptions' query succeeds.",
+        "exploit": "An attacker could attempt to redeem a voucher, and if the 'UPDATE vouchers' query fails due to a database connection issue or other error, but the 'INSERT INTO voucher_redemptions' query succeeds, the voucher would be logged as redeemed in the 'voucher_redemptions' table, but the 'redeemed_by' field in the vouchers table would still be null. The attacker could then attempt to redeem the voucher again, and if the 'UPDATE vouchers' query succeeds this time, the voucher would be marked as redeemed, but the user would have received the credit twice."
+    },
+    {
+        "title": "Lack of transactional behavior",
+        "cwe": "CWE-595",
+        "severity": "high",
+        "location": "vouchers.ts, redeemVoucher function",
+        "explanation": "The code performs multiple database operations to redeem a voucher, but these operations are not wrapped in a transaction. This means that if any of the operations fail, the voucher redemption process will be left in an inconsistent state.",
+        "exploit": "An attacker could attempt to redeem a voucher, and if the 'UPDATE users' query succeeds, but the 'INSERT INTO voucher_redemptions' or 'UPDATE vouchers' queries fail, the user would receive the credit, but the voucher would not be marked as redeemed. The attacker could then attempt to redeem the voucher again, and potentially receive the credit multiple times."
+    }
+]}

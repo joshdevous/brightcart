@@ -1,0 +1,18 @@
+{"findings": [
+    {
+        "title": "Server-Side Request Forgery (SSRF)",
+        "cwe": "CWE-918",
+        "severity": "high",
+        "location": "http.ts, serverFetch function",
+        "explanation": "The serverFetch function does not properly validate the input URL, allowing an attacker to make requests to internal services by manipulating the hostname.",
+        "exploit": "An attacker can exploit this vulnerability by sending a POST request to /api/preview with a URL like 'http://backoffice.internal' (or any other internal service) to potentially access sensitive information or perform unauthorized actions."
+    },
+    {
+        "title": "Server-Side Request Forgery (SSRF) via Redirect",
+        "cwe": "CWE-918",
+        "severity": "high",
+        "location": "http.ts, serverFetch function",
+        "explanation": "The serverFetch function follows redirects, which can be used to make requests to internal services by manipulating the 'location' header of the response.",
+        "exploit": "An attacker can exploit this vulnerability by sending a POST request to /api/preview with a URL that redirects to an internal service, such as 'http://example.com/redirect-to-backoffice' where the server at example.com responds with a 301 redirect to 'http://backoffice.internal'."
+    }
+]}

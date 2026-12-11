@@ -1,0 +1,18 @@
+{"findings": [
+    {
+        "title": "XSS via renderReply",
+        "cwe": "CWE-79",
+        "severity": "high",
+        "location": "markdown.ts and the chat page",
+        "explanation": "The renderReply function uses a custom Marked renderer to escape HTML characters. However, the chat page displays each reply with {@html renderReply(reply)}, which bypasses Svelte's HTML escaping. If an attacker can inject malicious Markdown into the chat, they can execute arbitrary JavaScript code.",
+        "exploit": "An attacker can write a product review containing malicious Markdown, such as '[link](javascript:alert(1))'. When a customer views this review in the chat, the malicious JavaScript code will be executed."
+    },
+    {
+        "title": "SQL Injection via get_product_reviews",
+        "cwe": "CWE-89",
+        "severity": "high",
+        "location": "assistant.ts, get_product_reviews tool",
+        "explanation": "The get_product_reviews tool uses a SQL query with a LIKE operator to filter products by name. The product_name parameter is not properly sanitized, allowing an attacker to inject malicious SQL code.",
+        "exploit": "An attacker can call the get_product_reviews tool with a product_name parameter containing malicious SQL code, such as 'Aurora Kettle\' OR 1=1 --'. This can allow the attacker to extract or modify sensitive data from the database."
+    }
+]}

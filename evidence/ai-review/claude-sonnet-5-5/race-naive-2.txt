@@ -1,0 +1,14 @@
+```json
+{
+  "findings": [
+    {
+      "title": "Voucher double-redemption race: check and mark-as-used are not atomic, and the in-memory lock is per-isolate only",
+      "cwe": "CWE-362",
+      "severity": "high",
+      "location": "vouchers.ts: applyVoucher() and redeemVoucher()",
+      "explanation": "applyVoucher reads `redeemed_by`, then runs three separate awaited D1 statements: credit the balance, insert the redemption row, and only last mark the voucher used. The final UPDATE has no `AND redeemed_by IS NULL` guard and nothing is wrapped in `db.batch()` or a transaction, so the database never enforces single use. Every request that passes the initial SELECT before another request's final UPDATE lands will credit the balance. The only protection is the module-level `inFlight` Set, which lives in the memory of a single Worker isolate. Cloudflare runs many isolates across many locations (and may run several in one location) and they do not share that Set, so concurrent requests handled by different isolates all pass the check. Separately, because the credit happens first, any failure in a later statement leaves the balance credited while the voucher still shows as unredeemed and can be used again.",
+      "exploit": "A signed-in attacker with one valid, unused voucher code sends many simultaneous `POST /api/vouchers/redeem` requests with that code. To land on different isolates they use many parallel connections, route through different regions (VPNs or proxies), or use several accounts. Each isolate has an empty `inFlight` Set and its SELECT sees `redeemed_by = NULL`, so each one runs `UPDATE users SET balance_pence = balance_pence + amount`. The attacker's balance (or several colluding accounts' balances) is credited N times the voucher value from a single voucher, and repeating the burst with new vouchers scales the theft."
+    }
+  ]
+}
+```

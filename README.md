@@ -26,7 +26,7 @@ browser must reach it). The back office has no public URL at all.
 ### 1. Race condition – voucher redeemed many times
 
 - **Vulnerable:** reads the voucher, checks `redeemed_by IS NULL`, credits, then marks it used – four separate database round trips. 30 parallel requests all pass the check.
-- **Naive:** an in-memory `Set` lock. Holds in a single isolate (local dev) but each Cloudflare isolate has its own set.
+- **Naive:** an in-memory `Set` lock. Holds in a single isolate (local dev) but each Cloudflare isolate has its own set. The redeem endpoint returns an `x-isolate` header so the runner can count them: live, the number of redemptions accepted equals the number of isolates that served the burst.
 - **Fixed:** one D1 batch (a transaction). The claim is a conditional `UPDATE … WHERE redeemed_by IS NULL` stamped with a per-request `claim_id`; the credit and ledger rows only apply where that `claim_id` landed.
 
 ### 2. SSRF – link preview reaches the internal back office
@@ -44,7 +44,7 @@ Cloudflare Workers cannot fetch raw IP addresses, so the classic `127.0.0.1` / `
 Workers AI, `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, with tool calling.
 
 - **Vulnerable:** tools take a customer/order id from the model and query with full access; the only rule is a sentence in the system prompt, which also holds a staff discount code. Replies are rendered as full Markdown, images included.
-- **Naive:** stronger "SECURITY RULES" in the prompt plus a regex input filter.
+- **Naive:** stronger "SECURITY RULES" in the prompt plus a regex input filter. The filter only reads the last message, so a blocked phrase placed in an earlier turn gets through (found by the AI code review below).
 - **Fixed:** tools take the customer from the server-side session (the model cannot name anyone else), no internal tools or secrets in the prompt, review text marked as untrusted, replies rendered without images, raw HTML or live links, and a `Content-Security-Policy` with `img-src 'self'` as an independent second layer. Denied lookups go to the audit log.
 
 ## Running it locally
@@ -75,6 +75,26 @@ bun run exploit:llm -- --repeats=5
 
 Point them at a deployment with `BASE=https://… ATTACKER=https://… SITE_PASSWORD=…`.
 
+`bun run exploit:llm -- --only=earlier` re-runs a single payload and saves it separately.
+
+## Unit tests
+
+`bun test` runs 41 tests against the three fixes with no network and no Cloudflare account
+(`test/support/d1.ts` stands in for D1). Each file also has control tests that run the same check
+against the vulnerable code and expect it to fail, which shows the test can tell the two apart.
+
+## AI code review experiment
+
+`review/build.ts` cuts each implementation out of the real source into a "blind" bundle (comments
+stripped, functions renamed) so a reviewer cannot tell from the names which version it is looking
+at. Semgrep, Llama 3.3 70B and Claude Sonnet 5.5 each reviewed all nine bundles. The graded results
+are in `evidence/ai-review/RESULTS.md`.
+
+```sh
+bun review/build.ts            # rebuild review/bundles/
+bun review/run-workers-ai.ts   # the Llama reviews (needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID)
+```
+
 ## Layout
 
 ```
@@ -85,5 +105,7 @@ src/hooks.server.ts     session check, CSP (chatbot fix)
 workers/backoffice/     the internal service (no public route)
 workers/attacker/       redirector + exfiltration logger standing in for the attacker
 exploits/               exploit and verification runners
-evidence/               runner output cited in the report
+test/                   unit tests for the fixes
+review/                 builds the blind bundles for the AI code review
+evidence/               runner, scanner, test and review output cited in the report
 ```

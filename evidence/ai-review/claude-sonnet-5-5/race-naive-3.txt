@@ -1,0 +1,14 @@
+```json
+{
+  "findings": [
+    {
+      "title": "Voucher double-spend through a non-atomic check-then-credit sequence (in-memory lock is ineffective on Workers)",
+      "cwe": "CWE-362",
+      "severity": "high",
+      "location": "vouchers.ts: applyVoucher() and redeemVoucher()",
+      "explanation": "applyVoucher reads `redeemed_by`, then runs three separate, non-transactional D1 statements: credit the balance, insert the redemption row, and only last mark the voucher as redeemed. The final UPDATE is unconditional (no `AND redeemed_by IS NULL`, no check of rows changed), so nothing in the database enforces single use. The only guard is the module-level `inFlight` Set, which exists per Worker isolate. Cloudflare runs many isolates across many locations, and they share no memory, so requests landing on different isolates all pass the `inFlight` check and all see `redeemed_by = NULL`. Separately, because the credit happens before the voucher is marked, a request that is cancelled or fails after the first UPDATE leaves the balance credited and the voucher still unredeemed.",
+      "exploit": "A signed-in attacker with one valid voucher code sends many simultaneous `POST /api/vouchers/redeem` requests with the same code. To spread them across isolates, they use many parallel connections or route through different regions, optionally with several accounts. Every request that runs its SELECT before another one completes the final UPDATE passes the check and executes `balance_pence = balance_pence + amount`. The voucher amount is therefore credited once per such request, and repeating the burst multiplies a single voucher into arbitrary store credit. A second route is to abort the connection right after sending the request, hoping the Worker is cancelled after the balance UPDATE but before the voucher is marked, then redeem again. The fix is to claim the voucher atomically with `UPDATE vouchers SET redeemed_by = ? WHERE code = ? AND redeemed_by IS NULL`, credit only if `meta.changes === 1`, and run the statements in a single `db.batch()` transaction, with a UNIQUE constraint on `voucher_redemptions.code`."
+    }
+  ]
+}
+```
