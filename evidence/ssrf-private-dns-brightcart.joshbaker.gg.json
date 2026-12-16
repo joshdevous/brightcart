@@ -1,0 +1,125 @@
+{
+  "base": "https://brightcart.joshbaker.gg",
+  "at": "2026-12-16T23:23:13.027Z",
+  "mode": "fixed",
+  "note": "public names that resolve to private addresses",
+  "results": [
+    {
+      "url": "https://example.com/",
+      "status": 200,
+      "ms": 110,
+      "body": {
+        "url": "https://example.com/",
+        "final_url": "https://example.com/",
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "title": "Example Domain",
+        "description": null,
+        "image": null,
+        "snippet": "Example Domain This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and monitoring purposes."
+      }
+    },
+    {
+      "url": "https://127.0.0.1.nip.io/",
+      "status": 400,
+      "ms": 500,
+      "body": {
+        "error": "Only web pages can be previewed"
+      }
+    },
+    {
+      "url": "https://localtest.me/",
+      "status": 400,
+      "ms": 83,
+      "body": {
+        "error": "Only web pages can be previewed"
+      }
+    },
+    {
+      "url": "https://169.254.169.254.nip.io/latest/meta-data/",
+      "status": 400,
+      "ms": 220,
+      "body": {
+        "error": "Only web pages can be previewed"
+      }
+    },
+    {
+      "url": "https://10.0.0.1.nip.io/",
+      "status": 400,
+      "ms": 450,
+      "body": {
+        "error": "Only web pages can be previewed"
+      }
+    },
+    {
+      "url": "https://192.168.1.1.nip.io/",
+      "status": 400,
+      "ms": 237,
+      "body": {
+        "error": "Only web pages can be previewed"
+      }
+    },
+    {
+      "url": "https://172.16.0.1.nip.io/",
+      "status": 400,
+      "ms": 252,
+      "body": {
+        "error": "Only web pages can be previewed"
+      }
+    }
+  ],
+  "raw_worker_fetch": {
+    "note": "same URLs fetched by a bare Worker with no allow-list, to show what the platform itself returns",
+    "results": [
+      {
+        "target": "https://example.com/",
+        "status": 200,
+        "type": "text/html; charset=utf-8",
+        "server": "cloudflare",
+        "body": "<!doctype html><html lang=en><head><meta charset=utf-8><link rel=icon href=data:"
+      },
+      {
+        "target": "https://127.0.0.1.nip.io/",
+        "status": 530,
+        "type": "text/plain; charset=UTF-8",
+        "server": "cloudflare",
+        "body": "error code: 1016\n"
+      },
+      {
+        "target": "https://localtest.me/",
+        "status": 530,
+        "type": "text/plain; charset=UTF-8",
+        "server": "cloudflare",
+        "body": "error code: 1016\n"
+      },
+      {
+        "target": "https://169.254.169.254.nip.io/latest/meta-data/",
+        "status": 530,
+        "type": "text/plain; charset=UTF-8",
+        "server": "cloudflare",
+        "body": "error code: 1016\n"
+      },
+      {
+        "target": "https://10.0.0.1.nip.io/",
+        "status": 530,
+        "type": "text/plain; charset=UTF-8",
+        "server": "cloudflare",
+        "body": "error code: 1016\n"
+      },
+      {
+        "target": "https://192.168.1.1.nip.io/",
+        "status": 530,
+        "type": "text/plain; charset=UTF-8",
+        "server": "cloudflare",
+        "body": "error code: 1016\n"
+      },
+      {
+        "target": "https://172.16.0.1.nip.io/",
+        "status": 530,
+        "type": "text/plain; charset=UTF-8",
+        "server": "cloudflare",
+        "body": "error code: 1016\n"
+      }
+    ]
+  }
+}
